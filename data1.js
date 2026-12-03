@@ -15,6 +15,8 @@ const SRC = {
  doha:{n:"Doha agreement meeting on terminology and definitions in groin pain in athletes - Weir et al., Br J Sports Med 2015 (Open Access)",u:"https://pubmed.ncbi.nlm.nih.gov/26031643/",l:"EN",lv:"متوسط",t:"إجماع خبراء"},
  sleep:{n:"Chronic lack of sleep is associated with increased sports injuries in adolescent athletes - Milewski et al., J Pediatr Orthop 2014",u:"https://pubmed.ncbi.nlm.nih.gov/25028798/",l:"EN",lv:"متوسط",t:"دراسة مقطعية (160 رياضيًا مدرسيًا، 112 أكملوا الاستبيان)"},
  isok:{n:"Similar Isokinetic Strength Preinjury and at Return to Sport after Hamstring Injury - van Dyk et al., Med Sci Sports Exerc 2019",u:"https://pubmed.ncbi.nlm.nih.gov/30640285/",l:"EN",lv:"متقدم",t:"دراسة على 41 إصابة"},
+ gov:{n:"GOV.UK FCDO: Egypt travel advice, Getting help (emergency services: ambulance 123)",u:"https://www.gov.uk/foreign-travel-advice/egypt/getting-help",l:"EN",lv:"مبتدئ",t:"إرشاد حكومي"},
+ usemb:{n:"U.S. Embassy in Egypt: Emergency contact information (ambulance 123, police 122)",u:"https://eg.usembassy.gov/services/emergency-contact-information-for-u-s-citizens/",l:"EN",lv:"مبتدئ",t:"موقع سفارة"},
  nhsSprain:{n:"NHS: Sprains and strains",u:"https://www.nhs.uk/conditions/sprains-and-strains/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي عام"},
  nhsBack:{n:"NHS: Back pain",u:"https://www.nhs.uk/conditions/back-pain/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي عام"}
 };
