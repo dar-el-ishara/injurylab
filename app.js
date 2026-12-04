@@ -16,14 +16,7 @@ R.home=()=>{const n=lessonsDone();const c=S.last&&LESSONS[S.last]?`<a class="car
  const T=[['academy','أكاديمية الإصابات'],['inj','مكتبة الإصابات'],['lab','معمل التقييم الوظيفي'],['prev','برامج الوقاية'],['rehab','معمل التأهيل'],['ex','مكتبة التمارين'],['quiz','اختبارات التقييم'],['rts','العودة إلى الملاعب'],['cases','الحالات التعليمية'],['src','المصادر والأبحاث'],['tutor','المساعد المحلي']];
  return `<h2>أهلًا ${esc(S.user.name)}</h2>${c}<div class="prog">تقدمك: ${n}/${allL.length} درس مبني · ${Object.keys(S.quiz).length} اختبار</div><div class="grid">${T.map(t=>`<a class="card" href="#${t[0]}">${t[1]}</a>`).join('')}</div><p class="note">النسخة 6: ${deepN()} درسًا معمّقًا بمصادر. راجع «عن التطبيق» للأرقام الحقيقية والناقص بصدق.</p>`};
 R.academy=()=>`<h2>الأكاديمية: 8 مراحل</h2>`+STAGES.map(st=>`<div class="card"><h3>المرحلة ${st.id}: ${st.t} ${stageDone(st)?'✔':''}</h3><ul>${st.topics.map(t=>`<li>${t}</li>`).join('')}</ul>${st.lessons.length?st.lessons.map(k=>`<a class="btn" href="#lesson/${k}">${S.prog[k]?'✔ ':''}${esc(LESSONS[k].t)}</a>`).join(' '):''}<p class="note">${st.lessons.length?`دروس مبنية: ${st.lessons.length} (من أصل ${st.topics.length} موضوعات؛ الباقي قيد البناء).`:'قيد البناء.'}</p></div>`).join('');
-R.lesson=id=>{const L=LESSONS[id];if(!L)return'غير موجود';S.last=id;save();
- const D=(typeof DEEP!=='undefined'&&DEEP[id])?DEEP[id]:null;
- let h=`<a href="#academy">← الأكاديمية</a><h2>${esc(L.t)}</h2>`;
- h+=`<p class="note">المرحلة ${L.stage} · ${D?D.mins+' دقيقة قراءة · '+L.sec.length+D.sec.length+' أقسام':'درس مختصر'}</p>`;
- h+=`<div class="terms">${(L.terms||[]).map(t=>{const g=GLOSS.find(x=>x[0].toLowerCase().startsWith(t.toLowerCase().split(' ')[0]));return `<span class="chip">${esc(t)}${g?' — '+esc(g[1]):''}</span>`}).join('')}</div>`;
- if(D&&D.lead)h+=`<div class="card lead"><p>${esc(D.lead)}</p></div>`;
- if(!D)h+=L.sec.map(s=>`<div class="card"><h3>${s.h}</h3><p>${esc(s.p)}</p>${s.s?`<p class="srcl">المصدر: ${srcLinks([s.s])}</p>`:''}${s.g?`<p class="gen">${GEN}</p>`:''}</div>`).join('');
- if(D)h+=D.sec.map(s=>{
+function deepBody(D){let h='';h+=D.sec.map(s=>{
    let b='';
    if(s.p)b+=s.p.map(x=>`<p>${esc(x)}</p>`).join('');
    if(s.steps)b+=`<ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
@@ -32,8 +25,17 @@ R.lesson=id=>{const L=LESSONS[id];if(!L)return'غير موجود';S.last=id;save
    if(s.mis)b+=`<table class="mis"><tr><th>الخطأ الشائع</th><th>الصواب</th></tr>${s.mis.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td></tr>`).join('')}</table>`;
    return `<div class="card">${s.h?`<h3>${esc(s.h)}</h3>`:''}${b}${s.s?`<p class="srcl">المصدر: ${srcLinks([s.s])}</p>`:''}${s.g?`<p class="gen">${GEN}</p>`:''}</div>`;
  }).join('');
- if(D&&D.terms)h+=`<div class="card"><h3>المصطلحات معرّفة</h3><dl class="gl">${D.terms.map(t=>`<dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd>`).join('')}</dl></div>`;
- if(D&&D.apply)h+=`<div class="card"><h3>طبّق في فريقك</h3><ul>${D.apply.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`;
+ if(D.terms)h+=`<div class="card"><h3>المصطلحات معرّفة</h3><dl class="gl">${D.terms.map(t=>`<dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd>`).join('')}</dl></div>`;
+ if(D.apply)h+=`<div class="card"><h3>طبّق في فريقك</h3><ul>${D.apply.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`;
+ return h}
+R.lesson=id=>{const L=LESSONS[id];if(!L)return'غير موجود';S.last=id;save();
+ const D=(typeof DEEP!=='undefined'&&DEEP[id])?DEEP[id]:null;
+ let h=`<a href="#academy">← الأكاديمية</a><h2>${esc(L.t)}</h2>`;
+ h+=`<p class="note">المرحلة ${L.stage} · ${D?D.mins+' دقيقة قراءة · '+L.sec.length+D.sec.length+' أقسام':'درس مختصر'}</p>`;
+ h+=`<div class="terms">${(L.terms||[]).map(t=>{const g=GLOSS.find(x=>x[0].toLowerCase().startsWith(t.toLowerCase().split(' ')[0]));return `<span class="chip">${esc(t)}${g?' — '+esc(g[1]):''}</span>`}).join('')}</div>`;
+ if(D&&D.lead)h+=`<div class="card lead"><p>${esc(D.lead)}</p></div>`;
+ if(!D)h+=L.sec.map(s=>`<div class="card"><h3>${s.h}</h3><p>${esc(s.p)}</p>${s.s?`<p class="srcl">المصدر: ${srcLinks([s.s])}</p>`:''}${s.g?`<p class="gen">${GEN}</p>`:''}</div>`).join('');
+ if(D)h+=deepBody(D);
  h+=`<div class="card"><b>المصادر</b><br>${srcLinks(L.src)||'لا مصادر (محتوى عام مُعلَّم)'}</div>`;
  h+=`<button class="btn" onclick="doneL('${id}')">اختبار الدرس ✔</button>`;
  return h};
@@ -45,7 +47,7 @@ R.quiz=id=>{if(id&&(LESSONS[id]||id=='final')){const dq=k=>(typeof DEEP!=='undef
  return `<h2>الاختبارات</h2>`+allL.map(k=>`<a class="card" href="#quiz/${k}">${esc(LESSONS[k].t)} <span class=chip>${S.quiz[k]!=null?S.quiz[k]+'%':'لم يُجرَ'}</span></a>`).join('')+`<a class="card big" href="#quiz/final">الاختبار الشامل (${allL.reduce((a,k)=>a+LESSONS[k].quiz.length,0)+POOL.length} سؤال) ${S.quiz.final!=null?S.quiz.final+'%':''}</a>`+`<h3>تقرير المستوى والشهادات الداخلية</h3>`+STAGES.map(st=>`<div class="card">المرحلة ${st.id}: ${st.t} — ${st.lessons.length?stageDone(st)?`<button class=btn onclick="cert(${st.id})">🎓 شهادة إتمام داخلية</button>`:'أكمل دروسها واختباراتها (70%+)':'قيد البناء'}</div>`).join('')+'<p class=note>الشهادات داخلية غير أكاديمية.</p>'};
 window.cert=i=>{const st=STAGES.find(s=>s.id==i);const w=window.open('','_blank');w.document.write(`<html dir=rtl><body style="font-family:sans-serif;text-align:center;padding:40px;border:6px double #0a7;margin:20px"><h1>شهادة إتمام داخلية</h1><p>${esc(S.user.name)}</p><p>أتم المرحلة ${st.id}: ${esc(st.t)}</p><p>Sports Injury Prevention &amp; Rehab Lab</p><small>شهادة داخلية غير أكاديمية وغير معتمدة طبيًا · ${new Date().toLocaleDateString('ar-EG')}</small></body></html>`)};
 R.inj=id=>{if(id){const i=INJ.find(x=>x.id==id);const F=[['تعريف','def'],['الأنسجة والمفاصل','tissue'],['الأسباب والآلية','mech'],['عوامل الخطورة','risk'],['الأعراض والعلامات','sym'],['فحوصات المختص','exam'],['وسائل التقييم','assess'],['مبادئ العلاج والتأهيل','treat'],['مراحل العودة','rts'],['الوقاية','prev']];
- return `<a href="#inj">← المكتبة</a><h2>${i.ar} <small>${i.en}</small></h2><div class="card warn2">⚠ علامات الخطر: ${esc(i.redflag)}</div>`+F.map(f=>`<div class="card"><b>${f[0]}</b><p>${esc(i[f[1]])}</p></div>`).join('')+`<div class="card"><b>المصادر</b><br>${srcLinks(i.src)}<p class=gen>الحقول المعلَّمة (عام G) معلومات تعليمية عامة تحتاج مراجعة مصدرية.</p></div>`}
+ return `<a href="#inj">← المكتبة</a><h2>${i.ar} <small>${i.en}</small></h2><div class="card warn2">⚠ علامات الخطر: ${esc(i.redflag)}</div>`+((typeof DEEPINJ!=='undefined'&&DEEPINJ[i.id])?deepBody(DEEPINJ[i.id]):'')+'<div class="card"><b>بطاقة سريعة</b><p class="note">ملخص مختصر للمراجعة السريعة.</p></div>'+F.map(f=>`<div class="card"><b>${f[0]}</b><p>${esc(i[f[1]])}</p></div>`).join('')+`<div class="card"><b>المصادر</b><br>${srcLinks(i.src)}<p class=gen>الحقول المعلَّمة (عام G) معلومات تعليمية عامة تحتاج مراجعة مصدرية.</p></div>`}
  setTimeout(()=>{const f=()=>{const q=$('#iq').value.toLowerCase(),r=$('#ir').value,t=$('#it').value,l=$('#il').value;$('#il2').innerHTML=INJ.filter(i=>(!q||(i.ar+i.en).toLowerCase().includes(q))&&(!r||i.region==r)&&(!t||i.type==t)&&(!l||i.lvl==l)).map(i=>`<a class="card" href="#inj/${i.id}">${i.ar} <small>${i.en}</small><br><span class=chip>${i.region}</span><span class=chip>${i.type}</span><span class=chip>${i.lvl}</span></a>`).join('')||'لا نتائج';};['iq','ir','it','il'].forEach(x=>$('#'+x).oninput=f);f()},0);
  const u=k=>[...new Set(INJ.map(i=>i[k]))];const sel=(id,k,l)=>`<select id=${id}><option value="">${l}</option>${u(k).map(v=>`<option>${v}</option>`).join('')}</select>`;
  return `<h2>مكتبة الإصابات (${INJ.length} إصابات الآن)</h2><input id=iq placeholder="بحث">${sel('ir','region','المنطقة')}${sel('it','type','النوع')}${sel('il','lvl','المستوى')}<div id=il2></div><p class=note>الفلترة حسب الرياضة والمرحلة التأهيلية موجودة كبيانات داخل كل إصابة وقيد البناء كفلتر. إصابات أخرى مطلوبة (PCL، الغضروف الهلالي، الكتف، المرفق...) لم تُبنَ بعد.</p>`};
