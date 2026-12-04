@@ -28,7 +28,10 @@ function animStopAll(){Object.keys(AN_RUN).forEach(k=>{const r=AN_RUN[k];if(r&&r
 function animBox(eid){
  const cfg=(typeof EXFIG!=='undefined')?EXFIG[eid]:null;if(!cfg)return '';
  const it=cfg.it,gnd=cfg.gnd===undefined?96:cfg.gnd,n=it.length;
- let svg=`<svg class="ansvg" viewBox="6 2 88 122" preserveAspectRatio="xMidYMid meet" role="img" aria-label="رسم متحرك لخطوات التمرين">
+ const bb=(function(){let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;
+  it.forEach(k=>{const j=anPose(k.p);[[j.hip],[j.sh],[j.hd],[j.kn],[j.an],[j.toe],[j.el],[j.ha]].forEach((q)=>{x1=Math.min(x1,q[0][0]);y1=Math.min(y1,q[0][1]);x2=Math.max(x2,q[0][0]);y2=Math.max(y2,q[0][1])})});
+  y2=Math.max(y2,gnd+3);const pad=9;return {x1:x1-pad,y1:y1-pad,w:(x2-x1)+pad*2,h:(y2-y1)+pad*2}})();
+ let svg=`<svg class="ansvg" viewBox="${bb.x1.toFixed(1)} ${bb.y1.toFixed(1)} ${bb.w.toFixed(1)} ${bb.h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="رسم متحرك لخطوات التمرين">
  <defs><filter id="anGlow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="1.1" flood-color="#f5a524" flood-opacity="0.55"/></filter></defs>
  <line x1="8" y1="${gnd}" x2="92" y2="${gnd}" stroke="#8fb3bb" stroke-width="1.4" opacity="0.55" stroke-linecap="round"/>
  <ellipse class="anshadow" cx="42" cy="${gnd}" rx="14" ry="2.6" fill="#e5484d" opacity="0.18"/>
