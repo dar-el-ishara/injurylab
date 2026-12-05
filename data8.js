@@ -1,5 +1,5 @@
 // ===== درس L16 (v12) =====
-SRC.nhsKnee={n:"NHS: Knee pain (أعراض، أسباب محتملة، ومتى تطلب مساعدة عاجلة)",u:"https://www.nhs.uk/conditions/knee-pain/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
+SRC.nhsKnee={n:"NHS: Knee pain",u:"https://www.nhs.uk/conditions/knee-pain/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
 
 LESSONS.L16={t:"ألم الركبة: من العرض للسبب المحتمل",stage:3,src:["nhsKnee","grindem"],terms:["Knee locking","Giving way","Effusion","Bursitis"],sec:[
 {h:"جدول NHS للأسباب",p:"NHS بيربط بين الأعراض والسبب المحتمل: ألم بعد شد أو التواء أثناء الرياضة ← التواء وشد. ألم بين الرضفة والساق مع جري وقفز متكرر ← Tendonitis. عدم ثبات وخيانة الركبة وعدم قدرة على الفرد مع صوت طقطقة وقت الإصابة ← تمزق رباط أو وتر أو غضروف. تغيّر شكل الرضفة بعد التحام أو تغيير اتجاه ← خلع الرضفة.",s:"nhsKnee"}]};
