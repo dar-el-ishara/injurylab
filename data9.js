@@ -1,5 +1,5 @@
 // ===== درس L17 (v13) =====
-SRC.nhsShoulder={n:"NHS: Shoulder pain (ما تفعله، وما تتجنبه، ومتى تراجع طبيبًا)",u:"https://www.nhs.uk/conditions/shoulder-pain/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
+SRC.nhsShoulder={n:"NHS: Shoulder pain",u:"https://www.nhs.uk/conditions/shoulder-pain/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
 
 LESSONS.L17={t:"ألم الكتف: الحركة بدل التجميد",stage:4,src:["nhsShoulder"],terms:["Rotator cuff","Frozen shoulder","Impingement","Pins and needles"],sec:[
 {h:"إرشاد NHS الأساسي",p:"NHS: تقدر تخفف ألم الكتف بنفسك في الغالب، ولو مفيش تحسن بعد أسبوعين تراجع طبيبًا. الحركة اللطيفة والتمارين 6-8 أسابيع، وممنوع التوقف الكامل عن استخدام الكتف.",s:"nhsShoulder"}]};
