@@ -20,7 +20,7 @@ const SRC = {
  nhsSprain:{n:"NHS: Sprains and strains",u:"https://www.nhs.uk/conditions/sprains-and-strains/",l:"إنجليزي",lv:"مبتدئ",t:"إرشاد صحي عام"},
  nhsBack:{n:"NHS: Back pain",u:"https://www.nhs.uk/conditions/back-pain/",l:"إنجليزي",lv:"مبتدئ",t:"إرشاد صحي عام"}
 };
-const GEN = "معلومة تعليمية عامة (ليست منسوبة لمصدر محدد) - تحتاج مراجعة مختص";
+const GEN = "مبدأ تدريبي عام";
 
 // ===== STAGES =====
 const STAGES = [
