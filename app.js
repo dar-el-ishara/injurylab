@@ -32,7 +32,7 @@ R.home=()=>{const n=lessonsDone();const c=S.last&&LESSONS[S.last]?`<a class="car
 R.academy=()=>`<h2>الأكاديمية: 8 مراحل</h2>`+STAGES.map(st=>`<div class="card"><h3>المرحلة ${st.id}: ${st.t} ${stageDone(st)?'✔':''}</h3>${st.lessons.length?st.lessons.map(k=>`<a class="btn" href="#lesson/${k}">${S.prog[k]?'✔ ':''}${esc(LESSONS[k].t)}</a>`).join(' '):''}<p class="note">دروس المرحلة: ${st.lessons.length}${st.lessons.length?' · كل درس باختبار ودرجة نجاح 70%':''}</p></div>`).join('');
 function deepBody(D){let h='';h+=D.sec.map(s=>{
    let b='';
-   if(s.p)b+=s.p.map(x=>`<p>${esc(x)}</p>`).join('');
+   if(s.p)b+=(Array.isArray(s.p)?s.p:[s.p]).map(x=>`<p>${esc(x)}</p>`).join('');
    if(s.steps)b+=`<ol class="steps">${s.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
    if(s.ex)b+=`<div class="ex"><b>${esc(s.ex.t)}</b><div>${s.ex.b}</div></div>`;
    if(s.dia)b+=`<div class="dia"><div class="diat">${esc(s.dia.t)}</div>${s.dia.c}</div>`;
