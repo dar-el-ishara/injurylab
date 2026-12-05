@@ -1,6 +1,6 @@
 // ===== دروس L18-L19 (v16) =====
-SRC.nhsConc={n:"NHS: Head injury and concussion (متى تطلب إسعافًا، ومتى 111، والعناية البسيطة)",u:"https://www.nhs.uk/conditions/concussion/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
-SRC.nhsShin={n:"NHS: Shin splints (ألم الساق الأمامي: ما تفعله وما تتجنبه)",u:"https://www.nhs.uk/conditions/shin-splints/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
+SRC.nhsConc={n:"NHS: Head injury and concussion",u:"https://www.nhs.uk/conditions/concussion/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
+SRC.nhsShin={n:"NHS: Shin splints",u:"https://www.nhs.uk/conditions/shin-splints/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي رسمي"};
 
 LESSONS.L18={t:"الارتجاج: إصابة الدماغ اللي مش باينة",stage:4,src:["nhsConc","panther"],terms:["Concussion","Red flags","Return to learn","Second impact"],sec:[
 {h:"تعريف NHS",p:"NHS: الارتجاج إصابة دماغية مؤقتة، ممكن تستمر أسابيع. أغلب إصابات الرأس مش خطيرة، لكن لازم مساعدة طبية لأي أعراض.",s:"nhsConc"}]};
