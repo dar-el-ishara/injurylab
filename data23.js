@@ -59,3 +59,16 @@
   DEEP.L11.sec[2].dia.c=svg;
   DEEP.L11.sec[2].dia.t="من إجمالي الإصابات العضلية في الدراسة (2299 لاعبًا محترفًا، 2001-2009). الأربعة مع بعض = 92% من كل الإصابات العضلية.";
 })();
+/* L11 chart v2: RTL-safe labels (start anchor at right edge) + percentages inside the label */
+(function(){
+  if(!DEEP.L11||!DEEP.L11.sec[2]||!DEEP.L11.sec[2].dia)return;
+  var rows=[["الهامسترنج",37],["الضامة",23],["الرباعية",19],["السمانة",13]];
+  var svg="<svg viewBox='0 0 340 130' width='100%' style='display:block'><g fill='currentColor' font-size='12'>";
+  rows.forEach(function(r,i){
+    var w=Math.round(r[1]*1.9),by=8+i*30;
+    svg+="<text x='330' y='"+(by+13)+"' text-anchor='start'>"+r[0]+" "+r[1]+"%</text>";
+    svg+="<rect x='16' y='"+by+"' width='"+w+"' height='14' rx='3' fill='currentColor' opacity='"+(0.9-i*0.18).toFixed(2)+"'/>";
+  });
+  svg+="</g></svg>";
+  DEEP.L11.sec[2].dia.c=svg;
+})();
