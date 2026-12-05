@@ -1,24 +1,24 @@
 // ===== SOURCES (كل مصدر تم التأكد من وجوده عبر PubMed/Europe PMC أو NHS) =====
 const SRC = {
- ardern:{n:"2016 Consensus statement on return to sport (Bern) - Ardern et al., Br J Sports Med 2016",u:"https://pubmed.ncbi.nlm.nih.gov/27226389/",l:"EN",lv:"متوسط",t:"إجماع خبراء"},
- grindem:{n:"Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction (Delaware-Oslo) - Grindem et al., 2016",u:"https://pubmed.ncbi.nlm.nih.gov/27162233/",l:"EN",lv:"متقدم",t:"دراسة أتراب"},
- vuurberg:{n:"Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline - Vuurberg et al., 2018",u:"https://pubmed.ncbi.nlm.nih.gov/29514819/",l:"EN",lv:"متوسط",t:"إرشاد سريري"},
- bahr:{n:"Understanding injury mechanisms: a key component of preventing injuries in sport - Bahr & Krosshaug, 2005",u:"https://pubmed.ncbi.nlm.nih.gov/15911600/",l:"EN",lv:"متوسط",t:"مراجعة"},
- soligard:{n:"How much is too much? (Part 1) IOC consensus statement on load in sport and risk of injury - Soligard et al., 2016",u:"https://pubmed.ncbi.nlm.nih.gov/27535989/",l:"EN",lv:"متوسط",t:"إجماع IOC"},
- fifa11:{n:"FIFA 11+: an effective programme to prevent football injuries in various player groups worldwide - Bizzini & Dvorak, 2015 (Open Access)",u:"https://pubmed.ncbi.nlm.nih.gov/25878073/",l:"EN",lv:"متوسط",t:"مراجعة سردية"},
- cook:{n:"Is tendon pathology a continuum? - Cook & Purdam, 2009",u:"https://pubmed.ncbi.nlm.nih.gov/18812414/",l:"EN",lv:"متقدم",t:"نموذج نظري"},
- vandyk:{n:"Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries (meta-analysis of 8459 athletes) - van Dyk et al., 2019",u:"https://pubmed.ncbi.nlm.nih.gov/30808663/",l:"EN",lv:"متقدم",t:"مراجعة منهجية"},
- horst:{n:"Return to play after hamstring injuries in football (soccer): a worldwide Delphi procedure - van der Horst et al., 2017",u:"https://pubmed.ncbi.nlm.nih.gov/28360143/",l:"EN",lv:"متوسط",t:"إجماع Delphi"},
- panther:{n:"Return to sport after anterior cruciate ligament injury: Panther Symposium ACL Injury Return to Sport Consensus Group - Meredith et al., 2021",u:"https://pubmed.ncbi.nlm.nih.gov/34006577/",l:"EN",lv:"متقدم",t:"إجماع خبراء"},
- hsicrit:{n:"Criteria for Progressing Rehabilitation and Determining Return-to-Play Clearance Following Hamstring Strain Injury: A Systematic Review - Sports Med 2017",u:"https://pubmed.ncbi.nlm.nih.gov/28035586/",l:"EN",lv:"متقدم",t:"مراجعة منهجية"},
- ekstrand:{n:"Epidemiology of Muscle Injuries in Professional Football (Soccer) - Ekstrand, Hagglund, Walden, Am J Sports Med 2011",u:"https://doi.org/10.1177/0363546510395879",l:"EN",lv:"متوسط",t:"دراسة وبائية"},
- doha:{n:"Doha agreement meeting on terminology and definitions in groin pain in athletes - Weir et al., Br J Sports Med 2015 (Open Access)",u:"https://pubmed.ncbi.nlm.nih.gov/26031643/",l:"EN",lv:"متوسط",t:"إجماع خبراء"},
- sleep:{n:"Chronic lack of sleep is associated with increased sports injuries in adolescent athletes - Milewski et al., J Pediatr Orthop 2014",u:"https://pubmed.ncbi.nlm.nih.gov/25028798/",l:"EN",lv:"متوسط",t:"دراسة مقطعية (160 رياضيًا مدرسيًا، 112 أكملوا الاستبيان)"},
- isok:{n:"Similar Isokinetic Strength Preinjury and at Return to Sport after Hamstring Injury - van Dyk et al., Med Sci Sports Exerc 2019",u:"https://pubmed.ncbi.nlm.nih.gov/30640285/",l:"EN",lv:"متقدم",t:"دراسة على 41 إصابة"},
- gov:{n:"GOV.UK FCDO: Egypt travel advice, Getting help (emergency services: ambulance 123)",u:"https://www.gov.uk/foreign-travel-advice/egypt/getting-help",l:"EN",lv:"مبتدئ",t:"إرشاد حكومي"},
- usemb:{n:"U.S. Embassy in Egypt: Emergency contact information (ambulance 123, police 122)",u:"https://eg.usembassy.gov/services/emergency-contact-information-for-u-s-citizens/",l:"EN",lv:"مبتدئ",t:"موقع سفارة"},
- nhsSprain:{n:"NHS: Sprains and strains",u:"https://www.nhs.uk/conditions/sprains-and-strains/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي عام"},
- nhsBack:{n:"NHS: Back pain",u:"https://www.nhs.uk/conditions/back-pain/",l:"EN",lv:"مبتدئ",t:"إرشاد صحي عام"}
+ ardern:{n:"2016 Consensus statement on return to sport (Bern) - Ardern et al., Br J Sports Med 2016",u:"https://pubmed.ncbi.nlm.nih.gov/27226389/",l:"إنجليزي",lv:"متوسط",t:"إجماع خبراء"},
+ grindem:{n:"Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction (Delaware-Oslo) - Grindem et al., 2016",u:"https://pubmed.ncbi.nlm.nih.gov/27162233/",l:"إنجليزي",lv:"متقدم",t:"دراسة أتراب"},
+ vuurberg:{n:"Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline - Vuurberg et al., 2018",u:"https://pubmed.ncbi.nlm.nih.gov/29514819/",l:"إنجليزي",lv:"متوسط",t:"إرشاد سريري"},
+ bahr:{n:"Understanding injury mechanisms: a key component of preventing injuries in sport - Bahr & Krosshaug, 2005",u:"https://pubmed.ncbi.nlm.nih.gov/15911600/",l:"إنجليزي",lv:"متوسط",t:"مراجعة"},
+ soligard:{n:"How much is too much? (Part 1) IOC consensus statement on load in sport and risk of injury - Soligard et al., 2016",u:"https://pubmed.ncbi.nlm.nih.gov/27535989/",l:"إنجليزي",lv:"متوسط",t:"إجماع IOC"},
+ fifa11:{n:"FIFA 11+: an effective programme to prevent football injuries in various player groups worldwide - Bizzini & Dvorak, 2015 (Open Access)",u:"https://pubmed.ncbi.nlm.nih.gov/25878073/",l:"إنجليزي",lv:"متوسط",t:"مراجعة سردية"},
+ cook:{n:"Is tendon pathology a continuum? - Cook & Purdam, 2009",u:"https://pubmed.ncbi.nlm.nih.gov/18812414/",l:"إنجليزي",lv:"متقدم",t:"نموذج نظري"},
+ vandyk:{n:"Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries (meta-analysis of 8459 athletes) - van Dyk et al., 2019",u:"https://pubmed.ncbi.nlm.nih.gov/30808663/",l:"إنجليزي",lv:"متقدم",t:"مراجعة منهجية"},
+ horst:{n:"Return to play after hamstring injuries in football (soccer): a worldwide Delphi procedure - van der Horst et al., 2017",u:"https://pubmed.ncbi.nlm.nih.gov/28360143/",l:"إنجليزي",lv:"متوسط",t:"إجماع Delphi"},
+ panther:{n:"Return to sport after anterior cruciate ligament injury: Panther Symposium ACL Injury Return to Sport Consensus Group - Meredith et al., 2021",u:"https://pubmed.ncbi.nlm.nih.gov/34006577/",l:"إنجليزي",lv:"متقدم",t:"إجماع خبراء"},
+ hsicrit:{n:"Criteria for Progressing Rehabilitation and Determining Return-to-Play Clearance Following Hamstring Strain Injury: A Systematic Review - Sports Med 2017",u:"https://pubmed.ncbi.nlm.nih.gov/28035586/",l:"إنجليزي",lv:"متقدم",t:"مراجعة منهجية"},
+ ekstrand:{n:"Epidemiology of Muscle Injuries in Professional Football (Soccer) - Ekstrand, Hagglund, Walden, Am J Sports Med 2011",u:"https://doi.org/10.1177/0363546510395879",l:"إنجليزي",lv:"متوسط",t:"دراسة وبائية"},
+ doha:{n:"Doha agreement meeting on terminology and definitions in groin pain in athletes - Weir et al., Br J Sports Med 2015 (Open Access)",u:"https://pubmed.ncbi.nlm.nih.gov/26031643/",l:"إنجليزي",lv:"متوسط",t:"إجماع خبراء"},
+ sleep:{n:"Chronic lack of sleep is associated with increased sports injuries in adolescent athletes - Milewski et al., J Pediatr Orthop 2014",u:"https://pubmed.ncbi.nlm.nih.gov/25028798/",l:"إنجليزي",lv:"متوسط",t:"دراسة مقطعية (160 رياضيًا مدرسيًا، 112 أكملوا الاستبيان)"},
+ isok:{n:"Similar Isokinetic Strength Preinjury and at Return to Sport after Hamstring Injury - van Dyk et al., Med Sci Sports Exerc 2019",u:"https://pubmed.ncbi.nlm.nih.gov/30640285/",l:"إنجليزي",lv:"متقدم",t:"دراسة على 41 إصابة"},
+ gov:{n:"GOV.UK FCDO: Egypt travel advice, Getting help (emergency services: ambulance 123)",u:"https://www.gov.uk/foreign-travel-advice/egypt/getting-help",l:"إنجليزي",lv:"مبتدئ",t:"إرشاد حكومي"},
+ usemb:{n:"U.S. Embassy in Egypt: Emergency contact information (ambulance 123, police 122)",u:"https://eg.usembassy.gov/services/emergency-contact-information-for-u-s-citizens/",l:"إنجليزي",lv:"مبتدئ",t:"موقع سفارة"},
+ nhsSprain:{n:"NHS: Sprains and strains",u:"https://www.nhs.uk/conditions/sprains-and-strains/",l:"إنجليزي",lv:"مبتدئ",t:"إرشاد صحي عام"},
+ nhsBack:{n:"NHS: Back pain",u:"https://www.nhs.uk/conditions/back-pain/",l:"إنجليزي",lv:"مبتدئ",t:"إرشاد صحي عام"}
 };
 const GEN = "معلومة تعليمية عامة (ليست منسوبة لمصدر محدد) - تحتاج مراجعة مختص";
 
