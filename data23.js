@@ -44,3 +44,18 @@
     ]}
   ]);
 })();
+/* fix cramped L11 bar chart (labels were overlapping the bars) */
+(function(){
+  if(!DEEP.L11||!DEEP.L11.sec[2]||!DEEP.L11.sec[2].dia)return;
+  var rows=[["الهامسترنج",37],["الضامة",23],["الرباعية",19],["السمانة",13]];
+  var svg="<svg viewBox='0 0 340 150' width='100%' height='auto'><g fill='currentColor' font-size='11'>";
+  rows.forEach(function(r,i){
+    var w=Math.round(r[1]*2.2),bx=190-w,by=10+i*36;
+    svg+="<text x='330' y='"+(by+11)+"' text-anchor='end'>"+r[0]+"</text>";
+    svg+="<rect x='"+bx+"' y='"+by+"' width='"+w+"' height='14' rx='3' fill='currentColor' opacity='"+(0.85-i*0.18).toFixed(2)+"'/>";
+    svg+="<text x='"+(bx-8)+"' y='"+(by+11)+"' text-anchor='end' opacity='0.75'>"+r[1]+"%</text>";
+  });
+  svg+="</g></svg>";
+  DEEP.L11.sec[2].dia.c=svg;
+  DEEP.L11.sec[2].dia.t="من إجمالي الإصابات العضلية في الدراسة (2299 لاعبًا محترفًا، 2001-2009). الأربعة مع بعض = 92% من كل الإصابات العضلية.";
+})();
